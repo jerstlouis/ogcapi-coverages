@@ -3221,13 +3221,13 @@
               "format": "binary"
             }
           },
-          "vnd.las": {
+          "application/vnd.las": {
             "schema": {
               "type": "string",
               "format": "binary"
             }
           },
-          "vnd.laszip": {
+          "application/vnd.laszip": {
             "schema": {
               "type": "string",
               "format": "binary"

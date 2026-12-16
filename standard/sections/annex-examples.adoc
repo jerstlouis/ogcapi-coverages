@@ -523,6 +523,8 @@ The returned response body carries the self-contained coverage document serializ
 
 ==== Requesting a coverage as Cloud Optimized GeoTIFF
 
+This request and response assumes the server supports returning coverage data as a Cloud Optimized GeoTIFF.
+
 ===== Request
 
 A client requests the full extent of the coverage, negotiating a response as cloud-optimized profile of GeoTIFF.
@@ -556,6 +558,9 @@ Alternatively, the server could reject the request and return an HTTP `413 Conte
 make partial range requests as discussed below.
 
 ==== Range request for a coverage as Cloud Optimized GeoTIFF
+
+This request and response assumes the server supports range request for a Cloud Optimized GeoTIFF response, as implied by the
+Cloud Optimized GeoTIFF conformance class.
 
 ===== Request
 
