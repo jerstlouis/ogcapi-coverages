@@ -197,6 +197,25 @@ part:: An implementation SHOULD support the HTTP 1.1 method `HEAD` for all resou
 in particular the `/collections/{collectionId}/coverage` resource which is likely to return a large amount of data.
 ====
 
+==== Recommendation to support the `OPTIONS` method
+
+Supporting the `OPTIONS` method can allow clients to identify the supported media types without the server including a separate link for every
+format accessible from the same resource path based on content negotiation.
+This following recommendation is based on the "Request Content Negotiation" described in
+https://www.rfc-editor.org/info/rfc9110/#section-9.3.7[RFC 9110] with clarifications.
+
+[[rec_core_options-method]]
+
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/core/options-method
+part:: An implementation SHOULD support the HTTP 1.1 method `OPTIONS` for the `/collections/{collectionId}/coverage` resource.
+part:: The response for that resource SHOULD include an `Accept:` header enumerating all the supported media types.
+part:: In the case of a client requesting an unsupported format, an implementation SHOULD also include this `Accept:` header in
+the 406 "Not Acceptable" responses for that request.
+====
+
 ==== Recommendation to use RFC 7807 for JSON error reports
 
 [[rec_core_json-errors]]
@@ -236,13 +255,13 @@ These recommendations are applicable whenever the server performs interpolation 
 <<rc_scaling_spatial, Scaling requirements classes>> and the
 <<rc_sparse-dimensions-collapse-spatial, Collapsing Sparse Dimensions requirements classes>>.
 
-[[rec_core_interpolation-applied]]
+[[req_core_interpolation-applied]]
 
-[recommendation]
+[requirement]
 ====
 [%metadata]
-identifier:: /rec/core/interpolation-applied
-part:: An implementation SHOULD indicate which <<conventions-interpolation-methods, interpolation methods>> were applied in relation
+identifier:: /req/core/interpolation-applied
+part:: An implementation SHALL indicate which <<conventions-interpolation-methods, interpolation methods>> were applied in relation
 to any of the Scaling or Collapsing Sparse Dimensions requirements classes.
 This can be done either for all dimensions and fields, or for individual dimension and field combination, using a response header
 `Content-Interpolation:`, with the syntax illustrated in the following examples. +
@@ -320,6 +339,24 @@ IMPORTANT: Clients wishing to ensure they always retrieve a <<term-native-resolu
 For most large datasets, these clients would also need to include subsetting parameters (`subset`, `bbox` and/or `datetime`, assuming the server supports the corresponding
 subsetting requirements classes), or use `Range:` request headers if supported e.g., as per the <<rc_encoding-cog, COG requirements class>>, to avoid an error response due to
 requesting more data than allowed by the server limits.
+
+[[vary-header-recommendation]]
+==== Response header indicating the content varies based on request headers
+
+The following recommendation describes how a server can indicate that the content of the coverage data response varies
+depending on specific headers included in the request.
+
+[recommendation]
+====
+[%metadata]
+identifier:: /rec/core/vary-header
+part:: An implementation SHOULD include a `Vary:` response header, as described in https://www.rfc-editor.org/info/rfc9110/#section-12.5.5[RFC 9110],
+for each request header which impacts the content of the response.
+====
+
+Example common request headers to include, if the server alters its response based on them, include:
+
+`Accept`, `Accept-Encoding`, `Accept-Profile`, `Accept-Language`, `Prefer`.
 
 [[server-limits-recommendations]]
 ==== Server limits recommendations

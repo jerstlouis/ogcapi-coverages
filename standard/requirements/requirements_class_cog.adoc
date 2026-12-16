@@ -62,6 +62,7 @@ and corresponding response headers:
 ----
 Content-Profile: http://www.opengis.net/def/profile/geotiff/cloud-optimized
 Content-Type: image/tiff; application=geotiff
+Vary: Accept, Accept-Profile, Prefer
 ----
 --
 ====
