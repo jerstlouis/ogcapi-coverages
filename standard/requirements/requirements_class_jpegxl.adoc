@@ -8,7 +8,8 @@ identifier:: https://www.opengis.net/spec/ogcapi-coverages-1/1.0/req/jpegxl
 subject:: Web API
 inherit:: https://www.opengis.net/spec/ogcapi-coverages-1/1.0/req/core
 inherit:: https://www.iso.org/standard/85066.html[ISO/IEC 18181-1:2024]
-inherit:: https://www.iso.org/standard/85253.html[ISO/IEC 18181-2:2024]
+inherit:: https://www.iso.org/standard/91379.html[ISO/IEC 18181-2:2026]
+
 requirement:: /req/jpegxl/coverage
 ====
 

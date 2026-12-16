@@ -29,7 +29,15 @@ requirement:: /req/cog/cloud-optimized
 identifier:: /req/cog/http-range
 part:: The coverage resource (`/coverage`), as defined in the Coverages API Core requirements class, SHALL support HTTP range requests as specified in
 the https://docs.ogc.org/is/21-026/21-026.html#HTTPRangeSupportRequirements[`/req/http-range` requirement class of COG].
-part:: An implementation SHALL only be expected to support HTTP range requests on the coverage resource when used with no query parameters, or with only the <<req_scaling-spatial_native-resolution,native resolution>> (empty values for all dimensions) specified.
+====
+
+[[per_cog_range-parameters]]
+[permission]
+====
+[%metadata]
+identifier:: /per/cog/range-parameters
+part:: An implementation MAY support HTTP range requests on the coverage resource only when used without any query parameters,
+and/or only with the <<req_scaling-spatial_native-resolution,native resolution>> (empty values for all dimensions) specified.
 ====
 
 [[req_cog_cloud-optimized]]

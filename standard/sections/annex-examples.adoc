@@ -521,6 +521,77 @@ The returned response body carries the self-contained coverage document serializ
 }
 ----
 
+==== Requesting a coverage as Cloud Optimized GeoTIFF
+
+===== Request
+
+A client requests the full extent of the coverage, negotiating a response as cloud-optimized profile of GeoTIFF.
+
+[source,http]
+----
+GET /ogcapi/collections/global-dem/coverage HTTP/1.1
+Host: example.com
+Accept: image/tiff; application=geotiff
+Accept-Profile: http://www.opengis.net/def/profile/geotiff/cloud-optimized
+----
+
+===== Response
+
+The server accepts to return the entire Cloud Optimized GeoTIFF with a `200 OK` status.
+Per the spatial-temporal reference, the server populates response headers detailing the exact domain envelope and active reference coordinates.
+
+[source,http]
+----
+HTTP/1.1 200 OK
+Content-Type: image/tiff; application=geotiff
+Content-Profile: http://www.opengis.net/def/profile/geotiff/cloud-optimized
+Content-Crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+Content-Bbox: -180.0,-90.0,180.0,90.0
+----
+
+The returned response body carries the full Cloud Optimized GeoTIFF representation of the coverage, including overviews and the full resolution coverage, both
+all accessible as tiled data.
+
+Alternatively, the server could reject the request and return an HTTP `413 Content Too Large` response, and the client could then instead
+make partial range requests as discussed below.
+
+==== Range request for a coverage as Cloud Optimized GeoTIFF
+
+===== Request
+
+A client requests a specific portion of a coverage as Cloud Optimized GeoTIFF (COG) using an HTTP range request.
+After requesting the GeoTIFF Image File Header, the client can locate the position of the specific overview and tile(s) within the COG, and proceed with
+an HTTP range requests to retrieve only those bytes.
+
+[source,http]
+----
+GET /ogcapi/collections/global-dem/coverage HTTP/1.1
+Host: example.com
+Accept: image/tiff; application=geotiff
+Accept-Profile: http://www.opengis.net/def/profile/geotiff/cloud-optimized
+Range: bytes=102124-440594
+----
+
+===== Response
+
+The server accepts to return the requested portion of the with a `206 OK` status.
+Per the spatial-temporal reference, the server populates response headers detailing the exact domain envelope, active reference coordinates.
+
+[source,http]
+----
+HTTP/1.1 206 OK
+Content-Type: image/tiff; application=geotiff
+Content-Profile: http://www.opengis.net/def/profile/geotiff/cloud-optimized
+Content-Crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+Content-Range: bytes 102124-440594/8441496
+Content-Bbox: -180.0,-90.0,180.0,90.0
+----
+
+The returned response body carries the requested portion of the Cloud Optimized GeoTIFF representation of the coverage, typically
+for one or more specific tiles for a particular overview or the full resolution coverage.
+
+NOTE: The bounding box included in the response is that of the full coverage rather than being specific to the requested byte range.
+
 ==== Strict Handling Enforced (Exceeding Server Limits)
 
 If a client demands the whole coverage extraction at native resolution but fails to provide a `Range:` header, a bounding box

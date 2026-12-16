@@ -37,7 +37,7 @@ https://docs.ogc.org/is/18-043r3/18-043r3.html[OGC Hierarchical Data Format Vers
 identifier:: /rec/scaling-general/netcdf-profile-handling
 part:: An implementation SHOULD support negotiating a specific netCDF profile version using HTTP headers `Accept-Profile:` / `Content-Profile:` values,
 and/or via a `profile` query parameter for coverage retrieval requests, supporting:
-* `https://www.opengis.net/def/profile/ogc/0/netcdf3` or `netcdf3` for classic netCDF 3 and 64-bit offset format.
-* `https://www.opengis.net/def/profile/ogc/0/netcdf4` or `netcdf4` for netCDF 4 format based on the OGC HDF5 standard.
+* `https://www.opengis.net/def/profile/ogc/0/netcdf3` or `netcdf3` for https://www.opengis.net/doc/IS/netcdf-binary/1.0[classic netCDF 3] and 64-bit offset format.
+* `https://www.opengis.net/def/profile/ogc/0/netcdf4` or `netcdf4` for netCDF 4 format based on the https://docs.ogc.org/is/18-043r3/18-043r3.html[OGC HDF5 standard].
 part:: An implementation SHOULD return a link to the default or selected profile as a `Link` HTTP response header, for example `Link: <https://www.opengis.net/def/profile/ogc/0/netcdf4>; rel="profile"`.
 ====

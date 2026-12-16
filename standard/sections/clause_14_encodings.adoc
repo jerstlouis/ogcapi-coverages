@@ -77,6 +77,15 @@ include::../requirements/requirements_class_geotiff.adoc[]
 
 The Cloud Optimized GeoTIFF (COG) requirements class defines support for accessing a coverage response as a https://docs.ogc.org/is/21-026/21-026.html[COG] using HTTP range requests.
 
+Cloud optimized formats allow for getting a part of a remote file using HTTP range request and asking of a range of bytes.
+The client needs to be able to understand the format structure and request the bytes it needs.
+Normally an HTTP range replaces API parameters with similar purpose. For example by requesting a COG to OGC API coverage, clients are not supposed to add
+parameters for subsetting and scaling.
+
+This requirements class makes it possible to provide efficient access to portions of a coverage with an
+OGC API - Coverages implementation supporting only the Core requirements class, by providing direct access to byte ranges of a Cloud Optimized GeoTIFF
+through HTTP range requests. In this scenario, the client is responsible for identifying the byte ranges corresponding to the area and resolution of interest.
+
 include::../requirements/requirements_class_cog.adoc[]
 
 [[rc_encoding-netcdf]]
@@ -100,10 +109,10 @@ with the version negotiated via the `version` parameter of the `application/cis+
 The http://www.opengis.net/doc/IS/cis/1.1.1[Coverage Implementation Schema (CIS)] defines a logical model and physical encodings (e.g., CIS JSON) which can be used to retrieve the coverage,
 including a self-description, according to this https://github.com/opengeospatial/ogcapi-coverages[OGC API - Coverages] Web API standard.
 
-A high-level view of the CIS data model is provided in <<abstract-coverage-figure>>.
+A high-level view of the CIS 1.1 data model is provided in <<abstract-coverage-figure>>.
 
 [#abstract-coverage-figure,reftext='{figure-caption} {counter:fig-num}']
-.Abstract Coverage
+.Abstract Coverage UML class diagram (as defined in CIS 1.1)
 image::figures/Abstract_Coverage.png[]
 
 The CIS JSON structures are defined using JSON Schema (https://schemas.opengis.net/cis/1.1/json/coverage-schema.json for version 1.1).

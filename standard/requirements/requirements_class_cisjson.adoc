@@ -23,8 +23,10 @@ requirement:: /req/cisjson/coverage
 [%metadata]
 identifier:: /req/cisjson/coverage
 part:: If a particular collection is suitable for a CIS JSON representation, the coverage resource as defined in the Coverages API Core requirements class SHALL support negotiating a CIS JSON response using the `application/cis+json` media type.
-part:: The response SHALL be a CIS JSON document which validates against the CIS JSON schema https://github.com/opengeospatial/ogcapi-coverages/blob/master/standard/openapi/schemas/cis/coverage-schema.yaml[coverage-schema.yaml].
-part:: The coverage object response SHALL be of type _CoverageByDomainAndRange_ (not _CoverageByPartitioning_, an implementation can instead consider supporting an eventual "Scenes" extension to present individual parts of a coverage).
+part:: When negotiating a CIS 1.1 coverage, the response SHALL be a CIS JSON document which validates against the CIS JSON schema https://github.com/opengeospatial/ogcapi-coverages/blob/master/standard/openapi/schemas/cis/coverage-schema.yaml[coverage-schema.yaml].
+part:: When negotiating a coverage for a later CIS version, the response SHALL be a CIS JSON document which validates against the relevant CIS JSON schema for that version.
+part:: For a CIS 1.1 coverage, the coverage object response SHALL be of type _CoverageByDomainAndRange_ (not _CoverageByPartitioning_, an implementation can instead consider supporting an eventual "Scenes" extension to present individual parts of a coverage).
+part:: For a CIS 1.2 coverage, the coverage object response SHALL be defined using the `domainSet` and `rangeSet` properties, rather than with the `partitionSet`.
 part::
 +
 --
